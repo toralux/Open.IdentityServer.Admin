@@ -30,7 +30,7 @@ configuration health, auditing, and security from one modern interface.
 
 <p align="center">
   <img
-    src="docs/Images/light-v2.png"
+    src="docs/Images/light.png"
     alt="Toralux Open IdentityServer Admin dashboard"
     width="100%"
   />
@@ -57,15 +57,6 @@ configuration health, auditing, and security from one modern interface.
 > A completely redesigned administration experience built with
 > **React, TypeScript, Tailwind CSS, shadcn/ui, and .NET 10**.
 >
-> **Version 3.3** adds [**custom configuration rules**](#-custom-configuration-rules) registered
-> from your own code, an [**Error Logs**](#error-logs-in-the-admin-ui) page with the warnings and
-> errors of the STS, and **Used By** for API scopes and identity resources. The STS and the Admin API
-> have [`/health/live` and `/health/ready`](#-health-checks) for container probes, and the dashboard
-> shows which health check is failing.
->
-> ⚠️ Upgrading from 3.2.0 requires the new EF migration `ConfigurationRuleKeys`, which stores the
-> configuration rules under string keys. See the [changelog](CHANGELOG.md) for the upgrade notes and
-> the full list of changes.
 > See the [roadmap and changelog](#-roadmap--changelog) for release history and upcoming features.
 
 ---
@@ -75,13 +66,12 @@ configuration health, auditing, and security from one modern interface.
 |     | Area                  | Highlights                                                                  |
 | --- | --------------------- | --------------------------------------------------------------------------- |
 | 🧭  | **New Admin UI**      | React, TypeScript, Tailwind CSS, and shadcn/ui                              |
-| ⚙️  | **Modern backend**    | .NET 10 and Open IdentityServer 8.0.11                                    |
-| 📊  | **Monitoring**        | Dashboard, built-in and custom configuration rules, issues, and error logs  |
+| ⚙️  | **Modern backend**    | .NET 10 and Open IdentityServer 7.4.7                                     |
+| 📊  | **Monitoring**        | Dashboards, configuration rules, and issue tracking                         |
 | 🧙  | **Client management** | Improved workflows and guided client creation wizard                        |
-| 🧾  | **Integration code**  | Generated .NET 10 setup for the client you are editing                      |
 | 🔐  | **Authentication**    | Passkey support in STS Identity                                             |
 | 🧩  | **Mapping**           | Mapperly-based mapping pipeline and customization points                    |
-| 🛡️  | **Security**          | Hardened audit logging, stronger validation, optional FAPI 2.0 profile      |
+| 🛡️  | **Security**          | Hardened audit logging and stronger validation                              |
 | 🧪  | **Quality**           | Expanded Playwright UI, Admin API, STS, repository, and audit test coverage |
 
 ---
@@ -95,7 +85,6 @@ configuration health, auditing, and security from one modern interface.
 - [Running via Docker](#-running-via-docker-optional)
 - [EF Core & Data Access](#️-ef-core--data-access)
 - [Authentication & Authorization](#-authentication--authorization)
-- [FAPI 2.0 Security Profile](#-fapi-20-security-profile)
 - [Azure Key Vault Integration](#-azure-key-vault-integration)
 - [Logging](#-logging)
 - [Audit Logging](#-audit-logging)
@@ -122,18 +111,15 @@ Explore the redesigned administration experience, built with **Tailwind CSS** an
 
 ### 🌙 Dashboard (Dark)
 
-![Admin-preview](docs/Images/dark-v2.png)
+![Admin-preview](docs/Images/dark.png)
 
 ### 🧙‍♂️ Client Creation – Wizard Flow
 
-![Admin-Client-Wizard](docs/Images/client-wizard-v2.png)
+![Admin-Client-Wizard](docs/Images/client-wizard.png)
 
 ### 💼 Client Management
 
-![Admin-Client-Edit](docs/Images/client-edit-v2.png)
-
-The client detail shows only the tabs a client's grant types make relevant, and the
-**Integration** tab generates the .NET 10 setup code for that client.
+![Admin-Client-Edit](docs/Images/client-edit.png)
 
 ### 📡 Monitoring
 
@@ -141,8 +127,7 @@ Define and track configuration rules for clients, API resources, and identity re
 
 - Flag deprecated OAuth 2.1 flows
 - Enforce required scopes
-- Validate naming conventions for clients, scopes, and resources
-- Detect client scopes that no longer exist
+- Validate naming conventions
 - Warn about expired client secrets
 
 #### 🧱 Configuration Rules
@@ -164,9 +149,9 @@ Custom rules of your own deployment: see [Custom Configuration Rules](#-custom-c
 ## ✅ Prerequisites
 
 - .NET 10 SDK
-- Node.js 22.12+ and npm (required for the React client)
+- Node.js 18+ and npm (required for the React client)
 - SQL Server (default LocalDB) or PostgreSQL
-- Open IdentityServer 8.0.11
+- Open IdentityServer 7.4.7
 
 > **Note:** Using older .NET versions may cause 502.5 errors on IIS or application startup failures.
 
@@ -183,7 +168,7 @@ Custom rules of your own deployment: see [Custom Configuration Rules](#-custom-c
 ### 1. Install the template
 
 ```sh
-dotnet new install Toralux.Open.IdentityServer.Admin.Templates::3.3.1
+dotnet new install Toralux.Open.IdentityServer.Admin.Templates::0.1.0
 ```
 
 ### 2. Create a new project
@@ -336,7 +321,7 @@ docker-compose up -d
 
 Docker images are available on [Docker Hub](https://hub.docker.com/u/skoruba).
 
-To publish images, check `build/publish-docker-images.sh` and update the profile name.
+To publish images, check `build/publish-docker-images.ps1` and update the profile name.
 
 #### Admin UI and Admin API in one container
 
@@ -461,35 +446,6 @@ dotnet run /seed
 ```json
 "AdministrationRole": "ToraluxIdentityAdminAdministrator"
 ```
-
----
-
-## 🔏 FAPI 2.0 Security Profile
-
-The STS can apply the cryptographic restrictions of the [FAPI 2.0 Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html) that IdentityServer enforces for the whole server. The profile is off by default:
-
-```json
-"Fapi2SecurityProfile": {
-  "Enabled": true
-}
-```
-
-With the profile on:
-
-| Area                                                              | Effect                                                                                                                                                                                                                                                          |
-| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Token signing                                                     | Automatic key management creates `PS256` keys only. With key management off, the configured signing and validation certificates sign with `PS256` (RSA) or `ES256` (EC P-256) instead of `RS256`; an EC certificate on any other curve stops the STS at startup |
-| DPoP proofs, `private_key_jwt` client assertions, request objects | `PS256` and `ES256` only                                                                                                                                                                                                                                        |
-| Client assertions                                                 | The issuer is the only accepted `aud`, and the `typ` header has to be `client-authentication+jwt`                                                                                                                                                               |
-| JWT validation                                                    | 10 seconds of clock skew instead of 5 minutes                                                                                                                                                                                                                   |
-
-> [!IMPORTANT]
-> The switch covers what a server-wide option can enforce. It does **not** make a deployment FAPI 2.0 conformant on its own - the profile also sets requirements on every client and on the hosting, and those stay explicit configuration.
-
-- **Clients** need pushed authorization requests, PKCE, sender-constrained access tokens (DPoP or mTLS), `private_key_jwt` or mTLS client authentication instead of a shared secret, and an authorization code lifetime of at most 60 seconds. The _High security_ client type of the wizard preselects all of these together with a JWK secret. To require PAR for every client, set `IdentityServerOptions:PushedAuthorization:Required` to `true`
-- **DPoP clock skew** is a client setting and defaults to 5 minutes, while the profile rejects JWTs dated more than 60 seconds in the future. The _High security_ client type sets it to 30 seconds, the value the profile itself names as enough to rule out clock skew issues; lower it on the other clients that have to conform. Validating proofs by `iat` - the default _DPoP Validation Mode_ - is conformant: the profile makes the server-provided nonce optional for the authorization server, and a client can be switched to it where pre-generated proofs are a concern
-- **Existing configuration** is checked by two configuration rules, `ClientSigningAlgorithmsMustBeFapiCompliant` and `ApiResourceSigningAlgorithmsMustBeFapiCompliant`. Both are disabled by default. Enable them and resolve what they report _before_ turning the profile on: from that moment a client signing its assertions or DPoP proofs with `RS256` is rejected, and a client or API resource that allows only `RS256` tokens is left without an acceptable signing key
-- **TLS** requirements of the profile are up to the hosting environment
 
 ---
 
@@ -768,10 +724,6 @@ Enable or disable user registration:
 }
 ```
 
-### FAPI 2.0 Security Profile
-
-`Fapi2SecurityProfile:Enabled` applies the FAPI 2.0 cryptographic restrictions to the STS - see [FAPI 2.0 Security Profile](#-fapi-20-security-profile).
-
 ---
 
 ## 🔌 Custom Configuration Rules
@@ -919,17 +871,6 @@ The solution contains **unit and integration tests** for all major components.
 - `Toralux.Open.IdentityServer.Admin.Api.IntegrationTests` – API integration tests
 - `Toralux.Open.IdentityServer.STS.IntegrationTests` – STS integration tests
 - `Toralux.Open.IdentityServer.Admin.UI.Client.IntegrationTests` – Playwright UI integration tests (OIDC login flow + Admin UI assertions)
-- `Toralux.Open.IdentityServer.Admin.UI.Client` – Vitest unit tests for the Admin UI's pure logic (client capabilities, snippet generation, syntax highlighting)
-
-### UI Unit Tests (Vitest)
-
-These need no running services:
-
-```sh
-cd src/Toralux.Open.IdentityServer.Admin.UI.Client
-npm install
-npm test
-```
 
 ### UI Integration Tests (Playwright)
 
@@ -974,9 +915,8 @@ For detailed release history and upcoming features, see [CHANGELOG.md](CHANGELOG
 
 **Upcoming releases:**
 
-### 3.4.0
+### 3.1.0
 
-- Manage SAML service providers from the Admin UI (schema ships with IdentityServer 8 in 3.1.0)
 - Add support for importing/exporting IdentityServer data in JSON format ([20](https://github.com/skoruba/Duende.IdentityServer.Admin/issues/20))
 - Sorting in the lists of the Admin UI ([#331](https://github.com/skoruba/Duende.IdentityServer.Admin/issues/331))
 
