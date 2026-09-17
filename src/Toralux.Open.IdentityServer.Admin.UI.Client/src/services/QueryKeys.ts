@@ -1,8 +1,6 @@
 export const queryKeys = {
   clients: "clients",
   client: "client",
-  identityProviders: "identityProviders",
-  identityProvider: "identityProvider",
   identityResourceProperties: "identityResourceProperties",
   identityResourceClients: "identityResourceClients",
   users: "users",
@@ -34,7 +32,6 @@ export const queryKeys = {
   clientSecret: "clientSecret",
   auditLogs: "auditLogs",
   errorLogs: "errorLogs",
-  keys: "keys",
   grantTypes: "grantTypes",
   standardClaims: "standardClaims",
   accessTokenTypes: "accessTokenTypes",

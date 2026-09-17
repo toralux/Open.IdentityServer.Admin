@@ -2,10 +2,8 @@ import {
   Activity,
   Cable,
   Cog,
-  FileLock2,
   FileWarning,
   Fingerprint,
-  KeyRound,
   Laptop,
   Lock,
   Settings,
@@ -31,10 +29,6 @@ import {
   RolesUrl,
   RoleEditUrl,
   RoleCreateUrl,
-  IdentityProvidersUrl,
-  IdentityProviderEditUrl,
-  IdentityProviderCreateUrl,
-  KeysUrl,
   AuditLogsUrl,
   ErrorLogsUrl,
   ConfigurationIssuesUrl,
@@ -130,27 +124,6 @@ export const identityItems: NavItem[] = [
   },
 ];
 
-export const providersKeysItems: NavItem[] = [
-  {
-    translationKey: "Home.IdentityProviders",
-    href: IdentityProvidersUrl,
-    activeBasePaths: [
-      IdentityProvidersUrl,
-      getBasePath(IdentityProviderEditUrl),
-      getBasePath(IdentityProviderCreateUrl),
-    ],
-    icon: KeyRound,
-    kind: "providers",
-  },
-  {
-    translationKey: "Home.Keys",
-    href: KeysUrl,
-    activeBasePaths: [KeysUrl],
-    icon: FileLock2,
-    kind: "providers",
-  },
-];
-
 export const errorLogsItem: NavItem = {
   translationKey: "Home.ErrorLogs",
   href: ErrorLogsUrl,
@@ -158,7 +131,6 @@ export const errorLogsItem: NavItem = {
   icon: FileWarning,
   kind: "monitoring",
 };
-
 export const monitoringItems: NavItem[] = [
   {
     translationKey: "Home.ConfigurationIssues",
