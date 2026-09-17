@@ -58,41 +58,26 @@ fi
 # ── token map (single source of truth for content AND path renames) ────────
 #
 # Order matters: most-specific first. Attribution URLs are protected by
-# placeholder round-trip so history links keep pointing at upstream. The bare
-# upstream URL, the bare repo slug and the trademark sentence get the same
-# treatment: they name upstream and must survive every replay.
+# placeholder round-trip so history links keep pointing at upstream.
 #
 # Line-level protection (branch to end of script — no substitutions):
 #   * any line containing "Copyright"/"copyright"  → Apache 2.0 §4(c) notices
 #   * any line containing "originally Duende"      → fork provenance notes
-#   * any line containing "retargeted from"        → fork provenance notes
-#   * any line containing "Business Edition upstream" → upstream PAR notes
-#   * any line linking docs.duendesoftware.com     → upstream documentation
-#   * any line containing "creators of IdentityServer4" → the IS4/Duende credits
 #
 # The map below is plain sed (ERE). @@ATTR_*@@ placeholders are restored
 # verbatim at the end; they cannot occur in real source files.
 read -r -d '' MAP <<'SED' || true
 /[Cc]opyright/b
 /originally Duende/b
-/retargeted from/b
-/Business Edition upstream/b
-/docs\.duendesoftware\.com/b
-/creators of IdentityServer4/b
 s|github\.com/skoruba/Duende\.IdentityServer\.Admin/issues|@@ATTR_ISSUES@@|g
 s|github\.com/skoruba/Duende\.IdentityServer\.Admin/pull|@@ATTR_PULL@@|g
 s|github\.com/skoruba/Duende\.IdentityServer\.Admin/graphs|@@ATTR_GRAPHS@@|g
 s|github\.com/skoruba/Duende\.IdentityServer\.Admin/blob|@@ATTR_BLOB@@|g
 s|github\.com/skoruba/Duende\.IdentityServer\.Admin/tree|@@ATTR_TREE@@|g
-s|github\.com/skoruba/Duende\.IdentityServer\.Admin|@@ATTR_REPO@@|g
-s|skoruba/Duende\.IdentityServer\.Admin|@@ATTR_SLUG@@|g
-s|"Duende IdentityServer" is a trademark of Duende Software|@@TRADEMARK_DUENDE@@|g
 s|skoruba/Duende\.IdentityServer\.Admin|toralux/Open.IdentityServer.Admin|g
 s|SkorubaDuende\.IdentityServerAdmin|ToraluxOpen.IdentityServerAdmin|g
-s|skorubaduende\.identityserveradmin|toraluxopen.identityserveradmin|g
 s|SkorubaDuende\.IdentityServer|ToraluxOpen.IdentityServer|g
 s|Skoruba\.Duende\.IdentityServer|Toralux.Open.IdentityServer|g
-s|Skoruba Duende\.IdentityServer|Toralux Open.IdentityServer|g
 s|Duende\.IdentityServer|Open.IdentityServer|g
 s|SkorubaIdentityAdminAdministrator|ToraluxIdentityAdminAdministrator|g
 s|Skoruba Duende IdentityServer Admin|Toralux Open IdentityServer Admin|g
@@ -106,36 +91,23 @@ s|skoruba\.duende\.isadmin|toralux.open-isadmin|g
 s|skoruba\.local|toralux.local|g
 s|skoruba_identity_admin|toralux_identity_admin|g
 s|skoruba_admin_client_secret|toralux_admin_client_secret|g
-s|skoruba_admin\.txt|toralux_admin.txt|g
 s|skoruba-icon|toralux-icon|g
 s|"infoTitle": "Skoruba"|"infoTitle": "Toralux"|g
-# Seed admin login default (template defaultValue/replaces + identitydata.json).
-# Deliberately NOT jan@skoruba.com — package.json author fields are upstream
-# attribution and must survive every replay.
-s|admin@skoruba\.com|admin@example.com|g
 s|@@ATTR_ISSUES@@|github.com/skoruba/Duende.IdentityServer.Admin/issues|g
 s|@@ATTR_PULL@@|github.com/skoruba/Duende.IdentityServer.Admin/pull|g
 s|@@ATTR_GRAPHS@@|github.com/skoruba/Duende.IdentityServer.Admin/graphs|g
 s|@@ATTR_BLOB@@|github.com/skoruba/Duende.IdentityServer.Admin/blob|g
 s|@@ATTR_TREE@@|github.com/skoruba/Duende.IdentityServer.Admin/tree|g
-s|@@ATTR_REPO@@|github.com/skoruba/Duende.IdentityServer.Admin|g
-s|@@ATTR_SLUG@@|skoruba/Duende.IdentityServer.Admin|g
-s|@@TRADEMARK_DUENDE@@|"Duende IdentityServer" is a trademark of Duende Software|g
 SED
 
 # Grep alternation used to select only files that actually contain a token.
 read -r -d '' TOKEN_RE <<'GREP' || true
-skoruba/Duende\.IdentityServer\.Admin|SkorubaDuende\.IdentityServer|skorubaduende\.identityserveradmin|Skoruba\.Duende\.IdentityServer|Duende\.IdentityServer|SkorubaIdentityAdminAdministrator|Skoruba Duende IdentityServer|Skoruba Duende\.IdentityServer|Duende IdentityServer|@skoruba/duende\.identityserver|skoruba-duende-identity-server-admin|skoruba-duende-identityserver|skoruba\.duende\.identityserver|skoruba\.duende\.isadmin|skoruba\.local|skoruba_identity_admin|skoruba_admin_client_secret|skoruba_admin\.txt|skoruba-icon|admin@skoruba\.com|"infoTitle": "Skoruba"
+skoruba/Duende\.IdentityServer\.Admin|SkorubaDuende\.IdentityServer|Skoruba\.Duende\.IdentityServer|Duende\.IdentityServer|SkorubaIdentityAdminAdministrator|Skoruba Duende IdentityServer|Duende IdentityServer|@skoruba/duende\.identityserver|skoruba-duende-identity-server-admin|skoruba-duende-identityserver|skoruba\.duende\.identityserver|skoruba\.duende\.isadmin|skoruba\.local|skoruba_identity_admin|skoruba_admin_client_secret|skoruba-icon|"infoTitle": "Skoruba"
 GREP
 
-# Files never rewritten:
-#   CHANGELOG.md      — upstream release history keeps original package names.
-#   tools/rename.sh   — the script itself carries the LHS patterns; rewriting
-#                       them would destroy the map (self-exclusion).
-#   CONTRIBUTING.md   — fork-authored (upstream has none); its upstream-sync
-#                       section deliberately names upstream repos and old
-#                       identifiers.
-EXCLUDE_PATHSPEC=(':(exclude)CHANGELOG.md' ':(exclude)tools/rename.sh' ':(exclude)CONTRIBUTING.md')
+# Files never rewritten (history / vendored):
+#   CHANGELOG.md — upstream release history keeps original package names.
+EXCLUDE_PATHSPEC=(':(exclude)CHANGELOG.md')
 
 # ── pass 1: file contents ──────────────────────────────────────────────────
 CONTENT_HITS=0
@@ -174,9 +146,9 @@ RENAMED=$(grep -c '^  rename:' /tmp/rename-sh-moves.$$ || true)
 cat /tmp/rename-sh-moves.$$
 rm -f /tmp/rename-sh-moves.$$
 
-# Remove now-empty directories left behind by the renames (-depth handles
-# nested empty husks bottom-up; .git is pruned).
-find . -path ./.git -prune -o -depth -type d -empty -exec rmdir {} + 2>/dev/null || true
+# Remove now-empty directories left behind by the renames.
+find . -path ./.git -prune -o -type d -empty -print0 2>/dev/null \
+    | xargs -0 -r rmdir 2>/dev/null || true
 
 # ── summary ────────────────────────────────────────────────────────────────
 cat <<SUMMARY
