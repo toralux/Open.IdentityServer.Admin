@@ -133,7 +133,7 @@ Custom rules of your own deployment: see [Custom Configuration Rules](#-custom-c
 ## ✅ Prerequisites
 
 - .NET 10 SDK
-- Node.js 18+ and npm (required for the React client)
+- Node.js 22.12+ and npm (required for the React client)
 - SQL Server (default LocalDB) or PostgreSQL
 - Open IdentityServer 7.4.7
 
