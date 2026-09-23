@@ -721,6 +721,125 @@ After the next start of the Admin API the rule is in the **Configuration Rules**
 
 ---
 
+## 📚 Solution Overview
+
+The solution contains **unit and integration tests** for all major components.
+
+### STS
+
+`Toralux.Open.IdentityServer.STS.Identity` – IdentityServer with ASP.NET Core Identity
+
+### Admin API
+
+`Toralux.Open.IdentityServer.Admin.Api` – REST API with Swagger
+
+### Admin UI
+
+- `Toralux.Open.IdentityServer.Admin` – .NET host
+- `Toralux.Open.IdentityServer.Admin.UI` – UI services
+- `Toralux.Open.IdentityServer.Admin.UI.Spa` – Precompiled React assets
+- `Toralux.Open.IdentityServer.Admin.UI.Client` – React source code
+
+### Business Logic
+
+- `Toralux.Open.IdentityServer.Admin.BusinessLogic` – IdentityServer DTOs, services, repositories
+- `Toralux.Open.IdentityServer.Admin.BusinessLogic.Identity` – Identity DTOs, services, repositories
+- `Toralux.Open.IdentityServer.Admin.BusinessLogic.Shared` – Shared logic
+
+### Entity Framework
+
+- `Toralux.Open.IdentityServer.Admin.EntityFramework` – Core EF entities
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.Configuration` – Entity configurations
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.Extensions` – EF extensions
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.Identity` – Identity repositories
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.Shared` – DbContexts
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.SqlServer` – SQL Server migrations
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.PostgreSQL` – PostgreSQL migrations
+
+### Shared
+
+- `Toralux.Open.IdentityServer.Shared` – Shared DTOs
+- `Toralux.Open.IdentityServer.Shared.Configuration` – Shared configuration
+
+### Tests
+
+- `Toralux.Open.IdentityServer.Admin.UnitTests` – Unit tests
+- `Toralux.Open.IdentityServer.Admin.Api.IntegrationTests` – API integration tests
+- `Toralux.Open.IdentityServer.STS.IntegrationTests` – STS integration tests
+- `Toralux.Open.IdentityServer.Admin.UI.Client.IntegrationTests` – Playwright UI integration tests (OIDC login flow + Admin UI assertions)
+- `Toralux.Open.IdentityServer.Admin.UI.Client` – Vitest unit tests for the Admin UI's pure logic (client capabilities, snippet generation, syntax highlighting)
+
+### UI Unit Tests (Vitest)
+
+These need no running services:
+
+```sh
+cd src/Toralux.Open.IdentityServer.Admin.UI.Client
+npm install
+npm test
+```
+
+### UI Integration Tests (Playwright)
+
+The UI E2E test project is located in:
+
+- `tests/Toralux.Open.IdentityServer.Admin.UI.Client.IntegrationTests`
+
+To run it:
+
+```sh
+cd tests/Toralux.Open.IdentityServer.Admin.UI.Client.IntegrationTests
+npm install
+npx playwright install chromium
+npm test
+```
+
+Default expected runtime services:
+
+- STS: `https://localhost:44310`
+- Admin API: `https://localhost:44302`
+- Admin UI host:
+  - Kestrel-hosted app: `https://localhost:7127`
+  - Vite dev server / default `E2E_ADMIN_URL` for Playwright: `https://localhost:50445`
+
+> **Important:** The seeded OIDC client redirect URIs and CORS origins in
+> `src/Toralux.Open.IdentityServer.Admin.Api/identityserverdata.json` use
+> `https://localhost:50445` by default. If you run the Admin UI on
+> `https://localhost:7127` instead, update the client configuration (or the
+> Playwright `E2E_ADMIN_URL`) so redirects and CORS validation continue to
+> work.
+
+The tests load credentials and expected client data from seed files:
+
+- `src/Toralux.Open.IdentityServer.Admin.Api/identitydata.json`
+- `src/Toralux.Open.IdentityServer.Admin.Api/identityserverdata.json`
+
+---
+
+## 🚦 Roadmap & Changelog
+
+For detailed release history and upcoming features, see [CHANGELOG.md](https://github.com/skoruba/Duende.IdentityServer.Admin/blob/main/CHANGELOG.md).
+
+**Upcoming releases:**
+
+### 3.2.0
+
+- Add support for importing/exporting IdentityServer data in JSON format ([20](https://github.com/skoruba/Duende.IdentityServer.Admin/issues/20))
+
+### 4.0.0
+
+- DTO refactoring
+- Removal of FluentAssertions
+- Additional translations for the Admin UI
+
+### 5.0.0
+
+- Claims management UI ([#22](https://github.com/skoruba/Duende.IdentityServer.Admin/issues/22))
+- Identity management improvements – added options for loading a custom Identity schema
+
+### 6.0.0
+
+- Minimal API rewrite (Vertical Slice Architecture)
 
 ---
 
