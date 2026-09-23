@@ -43,7 +43,6 @@ configuration health, auditing, and security from one modern interface.
 > **Version 3.1.0** moves the solution to **Open IdentityServer 8** and adds an
 > **Integration tab** that turns a configured client into ready-to-use .NET 10
 > setup code.
-> The STS can also apply an optional [FAPI 2.0 security profile](#-fapi-20-security-profile).
 >
 > ⚠️ Upgrading from 3.0.0 requires new EF migrations. See the
 > [changelog](https://github.com/skoruba/Duende.IdentityServer.Admin/blob/main/CHANGELOG.md) for the full list of changes.
@@ -62,7 +61,7 @@ configuration health, auditing, and security from one modern interface.
 | 🧾  | **Integration code**  | Generated .NET 10 setup for the client you are editing                      |
 | 🔐  | **Authentication**    | Passkey support in STS Identity                                             |
 | 🧩  | **Mapping**           | Mapperly-based mapping pipeline and customization points                    |
-| 🛡️  | **Security**          | Hardened audit logging, stronger validation, optional FAPI 2.0 profile      |
+| 🛡️  | **Security**          | Hardened audit logging, stronger validation      |
 | 🧪  | **Quality**           | Expanded Playwright UI, Admin API, STS, repository, and audit test coverage |
 
 ---
@@ -76,7 +75,6 @@ configuration health, auditing, and security from one modern interface.
 - [Running via Docker](#-running-via-docker-optional)
 - [EF Core & Data Access](#️-ef-core--data-access)
 - [Authentication & Authorization](#-authentication--authorization)
-- [FAPI 2.0 Security Profile](#-fapi-20-security-profile)
 - [Azure Key Vault Integration](#-azure-key-vault-integration)
 - [Logging](#-logging)
 - [Audit Logging](#-audit-logging)
@@ -419,35 +417,6 @@ dotnet run /seed
 
 ---
 
-## 🔏 FAPI 2.0 Security Profile
-
-The STS can apply the cryptographic restrictions of the [FAPI 2.0 Security Profile](https://openid.net/specs/fapi-security-profile-2_0-final.html) that IdentityServer enforces for the whole server. The profile is off by default:
-
-```json
-"Fapi2SecurityProfile": {
-  "Enabled": true
-}
-```
-
-With the profile on:
-
-| Area                                                              | Effect                                                                                                                                                                                                                                                 |
-| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Token signing                                                     | Automatic key management creates `PS256` keys only. With key management off, the configured signing and validation certificates sign with `PS256` (RSA) or `ES256` (EC P-256) instead of `RS256`; an EC certificate on any other curve stops the STS at startup |
-| DPoP proofs, `private_key_jwt` client assertions, request objects | `PS256` and `ES256` only                                                                                                                                                                                                                               |
-| Client assertions                                                 | The issuer is the only accepted `aud`, and the `typ` header has to be `client-authentication+jwt`                                                                                                                                                      |
-| JWT validation                                                    | 10 seconds of clock skew instead of 5 minutes                                                                                                                                                                                                          |
-
-> [!IMPORTANT]
-> The switch covers what a server-wide option can enforce. It does **not** make a deployment FAPI 2.0 conformant on its own - the profile also sets requirements on every client and on the hosting, and those stay explicit configuration.
-
-- **Clients** need pushed authorization requests, PKCE, sender-constrained access tokens (DPoP or mTLS), `private_key_jwt` or mTLS client authentication instead of a shared secret, and an authorization code lifetime of at most 60 seconds. The _High security_ client type of the wizard preselects all of these together with a JWK secret. To require PAR for every client, set `IdentityServerOptions:PushedAuthorization:Required` to `true`
-- **DPoP clock skew** is a client setting and defaults to 5 minutes, while the profile rejects JWTs dated more than 60 seconds in the future. The _High security_ client type sets it to 30 seconds, the value the profile itself names as enough to rule out clock skew issues; lower it on the other clients that have to conform. Validating proofs by `iat` - the default _DPoP Validation Mode_ - is conformant: the profile makes the server-provided nonce optional for the authorization server, and a client can be switched to it where pre-generated proofs are a concern
-- **Existing configuration** is checked by two configuration rules, `ClientSigningAlgorithmsMustBeFapiCompliant` and `ApiResourceSigningAlgorithmsMustBeFapiCompliant`. Both are disabled by default. Enable them and resolve what they report _before_ turning the profile on: from that moment a client signing its assertions or DPoP proofs with `RS256` is rejected, and a client or API resource that allows only `RS256` tokens is left without an acceptable signing key
-- **TLS** requirements of the profile are up to the hosting environment
-
----
-
 ## 🔑 Azure Key Vault Integration
 
 Azure Key Vault supports:
@@ -699,12 +668,6 @@ Enable or disable user registration:
 }
 ```
 
-### FAPI 2.0 Security Profile
-
-`Fapi2SecurityProfile:Enabled` applies the FAPI 2.0 cryptographic restrictions to the STS - see [FAPI 2.0 Security Profile](#-fapi-20-security-profile).
-
----
-
 ## 🔌 Custom Configuration Rules
 
 A deployment adds its own rules next to the built-in ones. A rule is one class - its key, the texts the Admin UI shows, its parameters and the check over the pre-loaded configuration:
@@ -758,172 +721,6 @@ After the next start of the Admin API the rule is in the **Configuration Rules**
 
 ---
 
-## 🧩 Identity Mapping Customization
-
-Identity DTO/entity mapping in `Toralux.Open.IdentityServer.Admin.BusinessLogic.Identity` is handled by `IdentityDataMapper`.
-
-By default:
-
-- Standard ASP.NET Core Identity fields are mapped explicitly.
-- Additional custom fields are mapped automatically when DTO and entity use the same property name and compatible type.
-- Internal Identity fields (`PasswordHash`, `SecurityStamp`, `ConcurrencyStamp`, `NormalizedUserName`, `NormalizedEmail`) are protected during DTO -> entity updates.
-
-### 1. Same-name custom properties
-
-If your custom `UserDto` / `RoleDto` and `IdentityUser` / `IdentityRole` share the same custom property name, no extra configuration is needed.
-
-### 2. Different property names (customizers)
-
-When names differ, implement customizers and register them in DI:
-
-```csharp
-services
-    .AddAdminAspNetIdentityServices<...>()
-    .AddIdentityUserMappingCustomizer<ApplicationUserDto, ApplicationUser, ApplicationUserMappingCustomizer>()
-    .AddIdentityRoleMappingCustomizer<ApplicationRoleDto, ApplicationRole, ApplicationRoleMappingCustomizer>();
-```
-
-Customizers implement:
-
-- `IIdentityUserMappingCustomizer<TUserDto, TUser>`
-- `IIdentityRoleMappingCustomizer<TRoleDto, TRole>`
-
-If your custom user DTO exposes additional audit-sensitive fields, also implement
-`IIdentityUserAuditSanitizer<TUserDto>` on the user mapping customizer. The built-in
-audit sanitizer always redacts `PasswordHash`, `SecurityStamp`, and
-`ConcurrencyStamp` by property name.
-
-### 3. Full mapper override
-
-If you need full control, replace the default `IIdentityDataMapper<...>` registration in DI with your own implementation after calling `AddAdminAspNetIdentityServices`.
-Custom mapper implementations do not need to implement audit sanitization for
-backward compatibility, but they can implement
-`IIdentityAuditDataMapper<TUserDto, TUsersDto>` when they need custom audit
-redaction. Without it, audit logging falls back to the built-in redaction for
-`PasswordHash`, `SecurityStamp`, and `ConcurrencyStamp`.
-
----
-
-## 📚 Solution Overview
-
-The solution contains **unit and integration tests** for all major components.
-
-### STS
-
-`Toralux.Open.IdentityServer.STS.Identity` – IdentityServer with ASP.NET Core Identity
-
-### Admin API
-
-`Toralux.Open.IdentityServer.Admin.Api` – REST API with Swagger
-
-### Admin UI
-
-- `Toralux.Open.IdentityServer.Admin` – .NET host
-- `Toralux.Open.IdentityServer.Admin.UI` – UI services
-- `Toralux.Open.IdentityServer.Admin.UI.Spa` – Precompiled React assets
-- `Toralux.Open.IdentityServer.Admin.UI.Client` – React source code
-
-### Business Logic
-
-- `Toralux.Open.IdentityServer.Admin.BusinessLogic` – IdentityServer DTOs, services, repositories
-- `Toralux.Open.IdentityServer.Admin.BusinessLogic.Identity` – Identity DTOs, services, repositories
-- `Toralux.Open.IdentityServer.Admin.BusinessLogic.Shared` – Shared logic
-
-### Entity Framework
-
-- `Toralux.Open.IdentityServer.Admin.EntityFramework` – Core EF entities
-- `Toralux.Open.IdentityServer.Admin.EntityFramework.Configuration` – Entity configurations
-- `Toralux.Open.IdentityServer.Admin.EntityFramework.Extensions` – EF extensions
-- `Toralux.Open.IdentityServer.Admin.EntityFramework.Identity` – Identity repositories
-- `Toralux.Open.IdentityServer.Admin.EntityFramework.Shared` – DbContexts
-- `Toralux.Open.IdentityServer.Admin.EntityFramework.SqlServer` – SQL Server migrations
-- `Toralux.Open.IdentityServer.Admin.EntityFramework.PostgreSQL` – PostgreSQL migrations
-
-### Shared
-
-- `Toralux.Open.IdentityServer.Shared` – Shared DTOs
-- `Toralux.Open.IdentityServer.Shared.Configuration` – Shared configuration
-
-### Tests
-
-- `Toralux.Open.IdentityServer.Admin.UnitTests` – Unit tests
-- `Toralux.Open.IdentityServer.Admin.Api.IntegrationTests` – API integration tests
-- `Toralux.Open.IdentityServer.STS.IntegrationTests` – STS integration tests
-- `Toralux.Open.IdentityServer.Admin.UI.Client.IntegrationTests` – Playwright UI integration tests (OIDC login flow + Admin UI assertions)
-- `Toralux.Open.IdentityServer.Admin.UI.Client` – Vitest unit tests for the Admin UI's pure logic (client capabilities, snippet generation, syntax highlighting)
-
-### UI Unit Tests (Vitest)
-
-These need no running services:
-
-```sh
-cd src/Toralux.Open.IdentityServer.Admin.UI.Client
-npm install
-npm test
-```
-
-### UI Integration Tests (Playwright)
-
-The UI E2E test project is located in:
-
-- `tests/Toralux.Open.IdentityServer.Admin.UI.Client.IntegrationTests`
-
-To run it:
-
-```sh
-cd tests/Toralux.Open.IdentityServer.Admin.UI.Client.IntegrationTests
-npm install
-npx playwright install chromium
-npm test
-```
-
-Default expected runtime services:
-
-- STS: `https://localhost:44310`
-- Admin API: `https://localhost:44302`
-- Admin UI host:
-  - Kestrel-hosted app: `https://localhost:7127`
-  - Vite dev server / default `E2E_ADMIN_URL` for Playwright: `https://localhost:50445`
-
-> **Important:** The seeded OIDC client redirect URIs and CORS origins in
-> `src/Toralux.Open.IdentityServer.Admin.Api/identityserverdata.json` use
-> `https://localhost:50445` by default. If you run the Admin UI on
-> `https://localhost:7127` instead, update the client configuration (or the
-> Playwright `E2E_ADMIN_URL`) so redirects and CORS validation continue to
-> work.
-
-The tests load credentials and expected client data from seed files:
-
-- `src/Toralux.Open.IdentityServer.Admin.Api/identitydata.json`
-- `src/Toralux.Open.IdentityServer.Admin.Api/identityserverdata.json`
-
----
-
-## 🚦 Roadmap & Changelog
-
-For detailed release history and upcoming features, see [CHANGELOG.md](https://github.com/skoruba/Duende.IdentityServer.Admin/blob/main/CHANGELOG.md).
-
-**Upcoming releases:**
-
-### 3.2.0
-
-- Manage SAML service providers from the Admin UI (schema ships with IdentityServer 8 in 3.1.0)
-- Add support for importing/exporting IdentityServer data in JSON format ([20](https://github.com/skoruba/Duende.IdentityServer.Admin/issues/20))
-
-### 4.0.0
-
-- DTO refactoring
-- Removal of FluentAssertions
-- Additional translations for the Admin UI
-
-### 5.0.0
-
-- Claims management UI ([#22](https://github.com/skoruba/Duende.IdentityServer.Admin/issues/22))
-- Identity management improvements – added options for loading a custom Identity schema
-
-### 6.0.0
-
-- Minimal API rewrite (Vertical Slice Architecture)
 
 ---
 
