@@ -153,7 +153,7 @@ Custom rules of your own deployment: see [Custom Configuration Rules](#-custom-c
 ### 1. Install the template
 
 ```sh
-dotnet new install Toralux.Open.IdentityServer.Admin.Templates::0.1.1
+dotnet new install Toralux.Open.IdentityServer.Admin.Templates::0.3.0
 ```
 
 ### 2. Create a new project
