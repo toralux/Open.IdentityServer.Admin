@@ -6,15 +6,9 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-<<<<<<< HEAD
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.15" PrivateAssets="All" />
-		<PackageReference Include="Toralux.Open.IdentityServer.Admin.EntityFramework.Admin.Storage" Version="3.3.1" />
-=======
-		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.12" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.12" PrivateAssets="All" />
-		<PackageReference Include="Toralux.Open.IdentityServer.Admin.EntityFramework.Admin.Storage" Version="0.1.0" />
->>>>>>> 5adc109a (fix(templates): port template content to Open 2.0.0 APIs and 0.1.0 packages)
+		<PackageReference Include="Toralux.Open.IdentityServer.Admin.EntityFramework.Admin.Storage" Version="0.1.1" />
 	</ItemGroup>
 
 	<ItemGroup>

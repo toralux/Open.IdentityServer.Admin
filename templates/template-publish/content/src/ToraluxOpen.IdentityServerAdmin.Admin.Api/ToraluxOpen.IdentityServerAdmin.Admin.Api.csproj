@@ -31,11 +31,7 @@
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-<<<<<<< HEAD
-        <PackageReference Include="Toralux.Open.IdentityServer.Admin.UI.Api" Version="3.3.1" />
-=======
-        <PackageReference Include="Toralux.Open.IdentityServer.Admin.UI.Api" Version="0.1.0" />
->>>>>>> 5adc109a (fix(templates): port template content to Open 2.0.0 APIs and 0.1.0 packages)
+        <PackageReference Include="Toralux.Open.IdentityServer.Admin.UI.Api" Version="0.1.1" />
     </ItemGroup>
 
     
