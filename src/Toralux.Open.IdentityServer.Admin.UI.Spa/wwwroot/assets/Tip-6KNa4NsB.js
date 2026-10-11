@@ -1,3 +1,4 @@
+<<<<<<<< HEAD:src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/Tip-6KNa4NsB.js
 <<<<<<< HEAD:src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/Tip-6KNa4NsB.js
 import{j as r}from"./ui-vendor-CnsGLHLH.js";import{c as p,d as m}from"./Card-DhCRzgbw.js";import{g as f,u as d}from"./i18n-vendor-myjn-ygD.js";import{c as x}from"./index-BrAr6OXR.js";/**
 =======
@@ -7,6 +8,9 @@ import{j as r}from"./ui-vendor-DCX2XAku.js";import{c as p,d as m}from"./Card-CsH
 import{j as r}from"./ui-vendor-Bf1Y3gUv.js";import{c as p,d as m}from"./Card-1X_9KBlN.js";import{g as f,u as d}from"./i18n-vendor-ffDkBlNu.js";import{c as x}from"./index-BPet6HBG.js";/**
 >>>>>>>> e26fc40e (fix: SPA gate repairs — restore dashboard keys model, rebuild tracked dist):src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/Tip-CoghGSmu.js
 >>>>>>> 135718ac (fix: SPA gate repairs — restore dashboard keys model, rebuild tracked dist):src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/Tip-DcLROpsJ.js
+========
+import{j as r}from"./ui-vendor-BlmNmWIH.js";import{c as p,d as m}from"./Card-Df0xzq_c.js";import{g as f,u as d}from"./i18n-vendor-myjn-ygD.js";import{c as x}from"./index-Ck_MBNma.js";/**
+>>>>>>>> 08e7e601 (build: rebuild tracked SPA dist and reconcile package-lock for upstream 3.2.0):src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/Tip-EOBYQnng.js
  * @license lucide-react v0.460.0 - ISC
  *
  * This source code is licensed under the ISC license.

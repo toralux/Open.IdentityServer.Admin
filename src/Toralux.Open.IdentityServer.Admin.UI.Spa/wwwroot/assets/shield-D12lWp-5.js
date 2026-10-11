@@ -1,3 +1,4 @@
+<<<<<<<< HEAD:src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/shield-D12lWp-5.js
 <<<<<<< HEAD:src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/shield-D12lWp-5.js
 import{c as a}from"./index-BrAr6OXR.js";/**
 =======
@@ -7,6 +8,9 @@ import{c as a}from"./index-Bp1AyEGW.js";/**
 import{c as a}from"./index-BPet6HBG.js";/**
 >>>>>>>> e26fc40e (fix: SPA gate repairs — restore dashboard keys model, rebuild tracked dist):src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/shield-BS6yrp3w.js
 >>>>>>> 135718ac (fix: SPA gate repairs — restore dashboard keys model, rebuild tracked dist):src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/shield-CEP-V9bk.js
+========
+import{c as a}from"./index-Ck_MBNma.js";/**
+>>>>>>>> 08e7e601 (build: rebuild tracked SPA dist and reconcile package-lock for upstream 3.2.0):src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/shield-BK0DNQ4w.js
  * @license lucide-react v0.460.0 - ISC
  *
  * This source code is licensed under the ISC license.

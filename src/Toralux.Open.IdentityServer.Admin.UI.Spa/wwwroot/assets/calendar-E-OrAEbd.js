@@ -1,4 +1,8 @@
+<<<<<<<< HEAD:src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/calendar-E-OrAEbd.js
 import{c as Qe,a as le,ce as Se,E as Vt,k as Jt}from"./index-BrAr6OXR.js";import{j as Xe}from"./ui-vendor-CnsGLHLH.js";import{b as m,a as E}from"./i18n-vendor-myjn-ygD.js";import{e as fe,f as ce,d as Qt,g as Xt,h as Lt,j as en,k as Le,l as et,m as tn,n as nn,o as on,q as rn,u as sn,v as an,w as tt,x as fn,y as ln,z as nt,A as cn,B as dn,C as un,D as hn,E as mn,F as yn,G as kn,H as pn,I as Mn,J as Dn,s as vn,K as bn,L as On,M as gn,N as wn}from"./utils-BsPdfUN9.js";import{o as Wn}from"./Card-DhCRzgbw.js";/**
+========
+import{c as Qe,a as le,bE as Se,aA as Vt,k as Jt}from"./index-Ck_MBNma.js";import{j as Xe}from"./ui-vendor-BlmNmWIH.js";import{b as m,a as E}from"./i18n-vendor-myjn-ygD.js";import{e as fe,f as ce,b as Qt,d as Xt,g as Lt,h as en,j as Le,k as et,l as tn,m as nn,n as on,o as rn,q as sn,s as an,u as tt,v as fn,w as ln,x as nt,y as cn,z as dn,A as un,B as hn,C as mn,D as yn,E as kn,F as pn,G as Mn,H as Dn,I as vn,J as bn,K as On,L as gn,M as wn}from"./utils-CNKg40l-.js";import{o as Wn}from"./Card-Df0xzq_c.js";/**
+>>>>>>>> 08e7e601 (build: rebuild tracked SPA dist and reconcile package-lock for upstream 3.2.0):src/Toralux.Open.IdentityServer.Admin.UI.Spa/wwwroot/assets/calendar-BlTmusZc.js
  * @license lucide-react v0.460.0 - ISC
  *
  * This source code is licensed under the ISC license.
