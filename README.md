@@ -29,7 +29,7 @@ configuration health, auditing, and security from one modern interface.
 > — forked at **v3.0.0** (commit `45da4dc4`), synced to upstream **3.2.0**
 > (commit `22c84428`) — retargeted from Duende IdentityServer to
 > **Open IdentityServer**. The server pin is
-> **Open.IdentityServer 3.1.3** (bumped 3.1.1 -> 3.1.3 in v0.4.2; full
+> **Open.IdentityServer 3.1.5** (bumped 3.1.3 -> 3.1.5 in v0.4.3; full
 > pin history in [CHANGELOG.md](CHANGELOG.md)).
 > Packages ship as `Toralux.Open.IdentityServer.Admin.*`;
 > upstream lineage and the divergences this fork intentionally keeps are
@@ -54,7 +54,7 @@ configuration health, auditing, and security from one modern interface.
 |     | Area                  | Highlights                                                                  |
 | --- | --------------------- | --------------------------------------------------------------------------- |
 | 🧭  | **New Admin UI**      | React, TypeScript, Tailwind CSS, and shadcn/ui                              |
-| ⚙️  | **Modern backend**    | .NET 10 and Open IdentityServer 3.1.3                                     |
+| ⚙️  | **Modern backend**    | .NET 10 and Open IdentityServer 3.1.5                                     |
 | 📊  | **Monitoring**        | Dashboards, configuration rules, and issue tracking                         |
 | 🧙  | **Client management** | Improved workflows and guided client creation wizard                        |
 | 🔐  | **Authentication**    | Passkey support in STS Identity                                             |
@@ -136,7 +136,7 @@ Define and track configuration rules for clients, API resources, and identity re
 - .NET 10 SDK
 - Node.js 22.12+ and npm (required for the React client)
 - SQL Server (default LocalDB) or PostgreSQL
-- Open IdentityServer 3.1.3
+- Open IdentityServer 3.1.5
 
 > **Note:** Using older .NET versions may cause 502.5 errors on IIS or application startup failures.
 
@@ -153,7 +153,7 @@ Define and track configuration rules for clients, API resources, and identity re
 ### 1. Install the template
 
 ```sh
-dotnet new install Toralux.Open.IdentityServer.Admin.Templates::0.4.2
+dotnet new install Toralux.Open.IdentityServer.Admin.Templates::0.4.3
 ```
 
 ### 2. Create a new project
