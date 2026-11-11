@@ -1,5 +1,47 @@
 # Changelog
 
+## [0.4.3] - 2026-11-11
+
+### Open.IdentityServer pin bump (3.1.3 → 3.1.5)
+
+Standalone bump (`sync/open-2026-11-11`) — no skoruba delta; the pin absorbs
+two upstream patch releases (3.1.4 released 2026-11-09, 3.1.5 released
+2026-11-11; target pin = latest at sync time).
+
+#### Open.IdentityServer pin 3.1.3 → 3.1.5
+
+- **Build compatibility: clean** — green first build, zero code changes; no
+  train-floor movement (floors stay on the Microsoft 10.0.14 train, restore
+  NU1605-clean).
+- Absorbed fixes: PAR oversized-payload 500s (#164) and PAR consume-on-error
+  (#171) — both on the PAR path the fork enforces since v0.4.0; token/session
+  cleanup DB-concurrency for multi-instance deployments (#161);
+  `IdentityServerTools.IssueJwtAsync` includes `iat` (#155); account-switch
+  client-list retention (#162); session expiry check in non-UTC timezones
+  (#165); PersistedGrantFilter empty-filter validation tightened (#166);
+  server-side session store over-matching on partial subject/session ids;
+  `prompt_values_supported` in discovery metadata, mandatory for
+  `prompt=create` (#177); compatibility keystore resolution when earlier
+  registered stores are empty (#173).
+- **Capability sweep — no lifts.** `IIdentityProviderStore` still absent;
+  keys/session surfaces remain store-only; FAPI 2.0 and JWK client secrets
+  stay excluded.
+- **Admin store migrations — none required.**
+  `has-pending-model-changes` clean for both contexts on SqlServer and
+  PostgreSQL.
+- Pin bump repo-wide with zero-proof: template content csprojs at 3.1.5
+  (`grep Version="3.1.3"` / `Version="3.1.4"` → 0 hits outside CHANGELOG).
+
+#### Gates
+
+- Build green first pass (0 warnings/0 errors), gate-0 vulnerable audit clean,
+  SPA build + vitest green, unit tests 615/615, template Gate A parity (278
+  files, 0 new drift), scaffold Gates B/C (generated pins == 3.1.5, build 0
+  errors, restore NU16-clean).
+- Dependency-delta report: green — sole delta is the pin bump (fork-pin bump
+  absorbed); SPA `package.json` untouched. README version mentions updated per
+  the sync task (features row, prerequisites, banner pin line).
+
 ## [0.4.2] - 2026-11-05
 
 ### Open.IdentityServer pin bump (3.1.1 → 3.1.3)
