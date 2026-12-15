@@ -15,6 +15,7 @@
 - Microsoft 10.0 train **10.0.15 -> 10.0.16** as one commit (December security release: `Microsoft.Extensions.Identity.Core` GHSA-fq9x-gv3c-8fxr high, `Microsoft.AspNetCore.Identity.EntityFrameworkCore` GHSA-47j5-f64q-w7xc moderate); direct `Microsoft.Bcl.Cryptography` 10.0.16 floor in every Open-pin project (GHSA-jhxf-6qff-p2jg high, unreachable transitive through the pin graph — highest-wins flows it to consumers); `System.Security.Cryptography.Pkcs` floor follows the train
 - `tools/rename.sh`: lines containing "Business Edition" are now protected from the rename pass — the old pattern ("Business Edition upstream") never matched the README PAR note wording, and the product name of the upstream commercial edition must survive replays
 - Replay artifact cleanup: tracked SPA dist, STS css/icons and package-locks regenerated from the replayed sources; orphaned upstream `IdentityProviderRepositoryTests` removed (the repository stays excluded)
+- Dependency-delta report: all csproj deltas classified as fork-pin (Microsoft 10.0.16 train, direct Bcl.Cryptography/Pkcs floors, Open.IdentityServer 3.1.6 pin); SPA delta reduced to the classified file: api-client spec plus react-router-dom aligned to upstream 7.18.2
 - Version references aligned by the transition-driven sweep: lineage banner (upstream 3.3.1, pin 3.1.6), features table, prerequisites, install example `::0.5.0`; template content pins == nuspec <version> == Directory.Build.props <Version> == 0.5.0
 
 ## [0.4.3] - 2026-11-11
