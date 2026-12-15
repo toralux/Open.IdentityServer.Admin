@@ -1,7 +1,11 @@
 {
   "$schema": "http://json.schemastore.org/template",
   "author": "Jan Skoruba",
-  "classifications": ["Web", "Open IdentityServer", "Admin"],
+  "classifications": [
+    "Web",
+    "Open IdentityServer",
+    "Admin"
+  ],
   "name": "Toralux Open IdentityServer Admin",
   "identity": "Toralux.Open.IdentityServer.Admin",
   "groupIdentity": "Toralux.Open.IdentityServer.Admin",
@@ -88,13 +92,8 @@
             "docker-compose.override.yml",
             "src/ToraluxOpen.IdentityServerAdmin.Admin/Dockerfile",
             "src/ToraluxOpen.IdentityServerAdmin.Admin.Api/Dockerfile",
-            "src/ToraluxOpen.IdentityServerAdmin.STS.Identity/Dockerfile",
-            "ToraluxOpen.IdentityServerAdmin.AdminUI.sln"
+            "src/ToraluxOpen.IdentityServerAdmin.STS.Identity/Dockerfile"
           ]
-        },
-        {
-          "condition": "(dockersupport)",
-          "exclude": ["ToraluxOpen.IdentityServerAdmin.Admin.sln"]
         }
       ]
     }
@@ -123,18 +122,6 @@
     }
   ],
   "postActions": [
-    {
-      "actionId": "D396686C-DE0E-4DE6-906D-291CD29FC5DE",
-      "args": {
-        "primaryOutputIndexes": "0;1;2;3;4;5;6"
-      },
-      "continueOnError": false,
-      "manualInstructions": [
-        {
-          "text": "Add projects to solution."
-        }
-      ]
-    },
     {
       "description": "Restore NuGet packages required by this project.",
       "manualInstructions": [

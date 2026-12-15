@@ -22,7 +22,7 @@ namespace ToraluxOpen.IdentityServerAdmin.STS.Identity.Helpers
 
         public async Task<HealthCheckResult> CheckHealthAsync(HealthCheckContext context, CancellationToken cancellationToken = default)
         {
-            var credentials = await _keyMaterialService.GetAllSigningCredentialsAsync(cancellationToken);
+            var credentials = await _keyMaterialService.GetAllSigningCredentialsAsync();
 
             return credentials.Any()
                 ? HealthCheckResult.Healthy()
