@@ -74,15 +74,23 @@ jobs:
       - name: Gate C - scaffold restore must be downgrade-clean
         run: |
           cd /tmp/gate-scaffold/GateScaffold
+          SLN=$(find . -maxdepth 1 -name "*.sln" | head -1)
+          [ -n "$SLN" ] || { echo "FAIL: scaffold generated no solution"; exit 1; }
+          N=$(grep -c "^Project(" "$SLN")
+          [ "$N" -ge 8 ] || { echo "FAIL: solution is an empty shell (addProjectsToSolution failed or template sln regressed)"; exit 1; }
           dotnet restore 2>&1 | tee restore.log
           ! grep -Eq 'NU16[0-9]{2}|error' restore.log
 
       - name: Gate B - the scaffold must compile
         run: |
           cd /tmp/gate-scaffold/GateScaffold
-          dotnet build GateScaffold.Admin.sln --no-restore \
+          SLN=$(find . -maxdepth 1 -name "*.sln" | head -1)
+          [ -n "$SLN" ] || { echo "FAIL: scaffold generated no solution"; exit 1; }
+          N=$(grep -c "^Project(" "$SLN")
+          [ "$N" -ge 8 ] || { echo "FAIL: solution is an empty shell (addProjectsToSolution failed or template sln regressed)"; exit 1; }
+          dotnet build "$SLN" --no-restore \
             -p:TreatWarningsAsErrors=false /clp:ErrorsOnly\;Summary
-          dotnet build GateScaffold.Admin.sln --no-restore | grep -q 'Build succeeded'
+          dotnet build "$SLN" --no-restore | grep -q 'Build succeeded'
 
   gate-d-scaffold-runtime:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -119,7 +127,13 @@ jobs:
             --adminrole RtAdmin --adminclientid gatert --adminclientsecret RtSecret-123 \
             --dockersupport false --requirepushedauthorization false
           find GateRt/src -name '*.csproj' -exec sed -i 's/\(Include="Toralux[^"]*" Version="\)[^"]*"/\10.0.0-gate"/g' {} +
-          cd GateRt && dotnet build GateRt.Admin.sln
+          cd GateRt
+          SLN=$(find . -maxdepth 1 -name "*.sln" | head -1)
+          [ -n "$SLN" ] || { echo "FAIL: runtime scaffold generated no solution"; exit 1; }
+          N=$(grep -c "^Project(" "$SLN")
+          [ "$N" -ge 8 ] || { echo "FAIL: runtime solution is an empty shell"; exit 1; }
+          echo "runtime sln: $SLN with $N project entries"
+          dotnet build "$SLN"
       - name: Scaffold runtime ladder (seed, 401, discovery, SPA)
         env:
           CS: 'Server=localhost,1433;Database=IdentityServerAdmin;User ID=sa;Password=Gate-Smoke-2026x;TrustServerCertificate=True'
