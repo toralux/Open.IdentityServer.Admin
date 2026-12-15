@@ -66,7 +66,7 @@ fi
 #   * any line containing "Copyright"/"copyright"  → Apache 2.0 §4(c) notices
 #   * any line containing "originally Duende"      → fork provenance notes
 #   * any line containing "retargeted from"        → fork provenance notes
-#   * any line containing "Business Edition upstream" → upstream PAR notes
+#   * any line containing "Business Edition"       → upstream PAR notes (product name)
 #   * any line linking docs.duendesoftware.com     → upstream documentation
 #   * any line containing "creators of IdentityServer4" → the IS4/Duende credits
 #
@@ -76,7 +76,7 @@ read -r -d '' MAP <<'SED' || true
 /[Cc]opyright/b
 /originally Duende/b
 /retargeted from/b
-/Business Edition upstream/b
+/Business Edition/b
 /docs\.duendesoftware\.com/b
 /creators of IdentityServer4/b
 s|github\.com/skoruba/Duende\.IdentityServer\.Admin/issues|@@ATTR_ISSUES@@|g
