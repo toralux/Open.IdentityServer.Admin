@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.5.0] - 2026-12-15
+
+### Upgrading
+
+- The Admin UI needs the Admin API TypeScript client regenerated for this version: custom configuration rules change rule keys to strings, and the SPA dist is rebuilt
+- Apply the upstream EF migration `ConfigurationRuleKeys` before the Admin API of this version starts; a project created from the template carries it in its own EntityFramework projects
+
+### Fork release
+
+- Upstream sync: absorbed skoruba/Duende.IdentityServer.Admin **3.3.0 + 3.3.1** (release/3.3.1, commit `8fbaa711`) — the 73-commit semantic series replayed onto a fresh mechanical rename pass; upstream features absorbed: custom configuration rules with string keys, search and filter, rule seed and consistency tests; database error logging (Monitoring -> Error Logs, `DatabaseLogConfiguration`, `ErrorLogsEnabled` toggle); health endpoints `/health/live` and `/health/ready` with signing-keys check and dashboard health popover; Used By for API scopes and identity resources; optional user email; NSwag 14.8.0
+- Open.IdentityServer pin **3.1.5 -> 3.1.6** (bugfix release: mTLS bypass, session fixation, id_token_hint typ validation, session renewal) — repo-wide including template content, zero-proof. Exclusions re-evaluated against the new pin: it ships no new endpoints, so all exclusions keep (IdentityProvider/Keys admin pages, server-side sessions UI/config wiring, SAML store migrations)
+- Drift reclassification against the pin: `SigningKeysHealthCheck` (new upstream) uses Open 3.1.x `IKeyMaterialService.GetAllSigningCredentialsAsync()` — the CancellationToken overload is a Duende-8-only signature
+- Microsoft 10.0 train **10.0.15 -> 10.0.16** as one commit (December security release: `Microsoft.Extensions.Identity.Core` GHSA-fq9x-gv3c-8fxr high, `Microsoft.AspNetCore.Identity.EntityFrameworkCore` GHSA-47j5-f64q-w7xc moderate); direct `Microsoft.Bcl.Cryptography` 10.0.16 floor in every Open-pin project (GHSA-jhxf-6qff-p2jg high, unreachable transitive through the pin graph — highest-wins flows it to consumers); `System.Security.Cryptography.Pkcs` floor follows the train
+- `tools/rename.sh`: lines containing "Business Edition" are now protected from the rename pass — the old pattern ("Business Edition upstream") never matched the README PAR note wording, and the product name of the upstream commercial edition must survive replays
+- Replay artifact cleanup: tracked SPA dist, STS css/icons and package-locks regenerated from the replayed sources; orphaned upstream `IdentityProviderRepositoryTests` removed (the repository stays excluded)
+- Version references aligned by the transition-driven sweep: lineage banner (upstream 3.3.1, pin 3.1.6), features table, prerequisites, install example `::0.5.0`; template content pins == nuspec <version> == Directory.Build.props <Version> == 0.5.0
+
 ## [0.4.3] - 2026-11-11
 
 ### Open.IdentityServer pin bump (3.1.3 → 3.1.5)

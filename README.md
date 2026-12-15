@@ -22,14 +22,14 @@ configuration health, auditing, and security from one modern interface.
 
 > [!IMPORTANT]
 >
-> ## Toralux fork — synced to upstream 3.2.0
+> ## Toralux fork — synced to upstream 3.3.1
 >
 > **Toralux Open IdentityServer Admin** is a fork of
 > [skoruba/Duende.IdentityServer.Admin](https://github.com/skoruba/Duende.IdentityServer.Admin)
-> — forked at **v3.0.0** (commit `45da4dc4`), synced to upstream **3.2.0**
-> (commit `22c84428`) — retargeted from Duende IdentityServer to
+> — forked at **v3.0.0** (commit `45da4dc4`), synced to upstream **3.3.1**
+> (commit `8fbaa711`) — retargeted from Duende IdentityServer to
 > **Open IdentityServer**. The server pin is
-> **Open.IdentityServer 3.1.5** (bumped 3.1.3 -> 3.1.5 in v0.4.3; full
+> **Open.IdentityServer 3.1.6** (bumped 3.1.5 -> 3.1.6 in v0.5.0; full
 > pin history in [CHANGELOG.md](CHANGELOG.md)).
 > Packages ship as `Toralux.Open.IdentityServer.Admin.*`;
 > upstream lineage and the divergences this fork intentionally keeps are
@@ -54,7 +54,7 @@ configuration health, auditing, and security from one modern interface.
 |     | Area                  | Highlights                                                                  |
 | --- | --------------------- | --------------------------------------------------------------------------- |
 | 🧭  | **New Admin UI**      | React, TypeScript, Tailwind CSS, and shadcn/ui                              |
-| ⚙️  | **Modern backend**    | .NET 10 and Open IdentityServer 3.1.5                                     |
+| ⚙️  | **Modern backend**    | .NET 10 and Open IdentityServer 3.1.6                                     |
 | 📊  | **Monitoring**        | Dashboards, configuration rules, and issue tracking                         |
 | 🧙  | **Client management** | Improved workflows and guided client creation wizard                        |
 | 🔐  | **Authentication**    | Passkey support in STS Identity                                             |
@@ -139,7 +139,7 @@ Custom rules of your own deployment: see [Custom Configuration Rules](#-custom-c
 - .NET 10 SDK
 - Node.js 22.12+ and npm (required for the React client)
 - SQL Server (default LocalDB) or PostgreSQL
-- Open IdentityServer 3.1.5
+- Open IdentityServer 3.1.6
 
 > **Note:** Using older .NET versions may cause 502.5 errors on IIS or application startup failures.
 
@@ -156,7 +156,7 @@ Custom rules of your own deployment: see [Custom Configuration Rules](#-custom-c
 ### 1. Install the template
 
 ```sh
-dotnet new install Toralux.Open.IdentityServer.Admin.Templates::0.4.3
+dotnet new install Toralux.Open.IdentityServer.Admin.Templates::0.5.0
 ```
 
 ### 2. Create a new project
