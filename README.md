@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/Images/logo.svg" alt="Skoruba Duende IdentityServer Admin" width="150" />
+<img src="docs/Images/logo.svg" alt="Toralux Open IdentityServer Admin" width="150" />
 
-# Skoruba Duende IdentityServer Admin
+# Toralux Open IdentityServer Admin
 
-### Modern administration UI for Duende IdentityServer and ASP.NET Core Identity
+### Modern administration UI for Open IdentityServer and ASP.NET Core Identity
 
 Manage IdentityServer clients and resources, ASP.NET Core Identity users and roles,
 configuration health, auditing, and security from one modern interface.
@@ -31,7 +31,7 @@ configuration health, auditing, and security from one modern interface.
 <p align="center">
   <img
     src="docs/Images/light-v2.png"
-    alt="Skoruba Duende IdentityServer Admin dashboard"
+    alt="Toralux Open IdentityServer Admin dashboard"
     width="100%"
   />
 </p>
@@ -40,7 +40,7 @@ configuration health, auditing, and security from one modern interface.
 >
 > ## Version 3.3.1 is here 🚀
 >
-> 🔒 **Version 3.3.1** updates **Duende IdentityServer to 8.0.11**, which fixes the security
+> 🔒 **Version 3.3.1** updates **Open IdentityServer to 8.0.11**, which fixes the security
 > advisories Duende published on 2026-11-16. If you run 3.3.0 or older, upgrading is recommended.
 >
 > **Version 3.3** adds [**custom configuration rules**](#-custom-configuration-rules) registered
@@ -61,7 +61,7 @@ configuration health, auditing, and security from one modern interface.
 |     | Area                  | Highlights                                                                  |
 | --- | --------------------- | --------------------------------------------------------------------------- |
 | 🧭  | **New Admin UI**      | React, TypeScript, Tailwind CSS, and shadcn/ui                              |
-| ⚙️  | **Modern backend**    | .NET 10 and Duende IdentityServer 8.0.11                                    |
+| ⚙️  | **Modern backend**    | .NET 10 and Open IdentityServer 8.0.11                                    |
 | 📊  | **Monitoring**        | Dashboard, built-in and custom configuration rules, issues, and error logs  |
 | 🧙  | **Client management** | Improved workflows and guided client creation wizard                        |
 | 🧾  | **Integration code**  | Generated .NET 10 setup for the client you are editing                      |
@@ -152,7 +152,7 @@ Custom rules of your own deployment: see [Custom Configuration Rules](#-custom-c
 - .NET 10 SDK
 - Node.js 22.12+ and npm (required for the React client)
 - SQL Server (default LocalDB) or PostgreSQL
-- Duende IdentityServer 8.0.11
+- Open IdentityServer 8.0.11
 
 > **Note:** Using older .NET versions may cause 502.5 errors on IIS or application startup failures.
 
@@ -169,13 +169,13 @@ Custom rules of your own deployment: see [Custom Configuration Rules](#-custom-c
 ### 1. Install the template
 
 ```sh
-dotnet new install Skoruba.Duende.IdentityServer.Admin.Templates::3.3.1
+dotnet new install Toralux.Open.IdentityServer.Admin.Templates::3.3.1
 ```
 
 ### 2. Create a new project
 
 ```sh
-dotnet new skoruba.duende.isadmin \
+dotnet new toralux.open-isadmin \
   --name MyProject \
   --title MyProject \
   --adminemail "admin@example.com" \
@@ -211,21 +211,21 @@ The solution contains **three runnable services**:
 
 | Service       | Project                                      | Purpose                         |
 | ------------- | -------------------------------------------- | ------------------------------- |
-| **STS**       | `Skoruba.Duende.IdentityServer.STS.Identity` | IdentityServer + authentication |
-| **Admin API** | `Skoruba.Duende.IdentityServer.Admin.Api`    | REST API backend                |
-| **Admin UI**  | `Skoruba.Duende.IdentityServer.Admin`        | SPA host                        |
+| **STS**       | `Toralux.Open.IdentityServer.STS.Identity` | IdentityServer + authentication |
+| **Admin API** | `Toralux.Open.IdentityServer.Admin.Api`    | REST API backend                |
+| **Admin UI**  | `Toralux.Open.IdentityServer.Admin`        | SPA host                        |
 
 ### 1. Clone the repository
 
 ```sh
 git clone https://github.com/skoruba/Duende.IdentityServer.Admin
-cd Duende.IdentityServer.Admin
+cd Open.IdentityServer.Admin
 ```
 
 ### 2. Install React dependencies (first run only)
 
 ```sh
-cd src/Skoruba.Duende.IdentityServer.Admin.UI.Client
+cd src/Toralux.Open.IdentityServer.Admin.UI.Client
 npm install
 cd ../..
 ```
@@ -236,15 +236,15 @@ Open three terminals and run:
 
 ```sh
 # Terminal 1: STS (IdentityServer)
-cd src/Skoruba.Duende.IdentityServer.STS.Identity
+cd src/Toralux.Open.IdentityServer.STS.Identity
 dotnet run
 
 # Terminal 2: Admin API
-cd src/Skoruba.Duende.IdentityServer.Admin.Api
+cd src/Toralux.Open.IdentityServer.Admin.Api
 dotnet run
 
 # Terminal 3: Admin UI Host
-cd src/Skoruba.Duende.IdentityServer.Admin
+cd src/Toralux.Open.IdentityServer.Admin
 dotnet run
 ```
 
@@ -266,13 +266,13 @@ dotnet run
 
 ### DNS Configuration
 
-Update your hosts file to resolve `skoruba.local`:
+Update your hosts file to resolve `toralux.local`:
 
 **Windows:** `C:\Windows\System32\drivers\etc\hosts`  
 **Linux / macOS:** `/etc/hosts`
 
 ```text
-127.0.0.1 skoruba.local sts.skoruba.local admin.skoruba.local admin-api.skoruba.local
+127.0.0.1 toralux.local sts.toralux.local admin.toralux.local admin-api.toralux.local
 ```
 
 ### Certificates Setup
@@ -287,9 +287,9 @@ mkcert --install
 copy $env:LOCALAPPDATA\mkcert\rootCA-key.pem ./cacerts.pem
 copy $env:LOCALAPPDATA\mkcert\rootCA.pem ./cacerts.crt
 
-# Generate skoruba.local certificates
-mkcert -cert-file skoruba.local.crt -key-file skoruba.local.key skoruba.local *.skoruba.local
-mkcert -pkcs12 skoruba.local.pfx skoruba.local *.skoruba.local
+# Generate toralux.local certificates
+mkcert -cert-file toralux.local.crt -key-file toralux.local.key toralux.local *.toralux.local
+mkcert -pkcs12 toralux.local.pfx toralux.local *.toralux.local
 ```
 
 #### macOS / Linux
@@ -304,9 +304,9 @@ mkcert -install
 cp "$(mkcert -CAROOT)/rootCA-key.pem" ./cacerts.pem
 cp "$(mkcert -CAROOT)/rootCA.pem" ./cacerts.crt
 
-# Generate skoruba.local certificates
-mkcert -cert-file skoruba.local.crt -key-file skoruba.local.key skoruba.local *.skoruba.local
-mkcert -pkcs12 skoruba.local.pfx skoruba.local *.skoruba.local
+# Generate toralux.local certificates
+mkcert -cert-file toralux.local.crt -key-file toralux.local.key toralux.local *.toralux.local
+mkcert -pkcs12 toralux.local.pfx toralux.local *.toralux.local
 ```
 
 ### Run Docker Compose
@@ -428,7 +428,7 @@ dotnet run /seed
 **Configuration in `appsettings.json`:**
 
 ```json
-"AdministrationRole": "SkorubaIdentityAdminAdministrator"
+"AdministrationRole": "ToraluxIdentityAdminAdministrator"
 ```
 
 ---
@@ -686,8 +686,8 @@ https://localhost:44302/swagger
 ```json
 "AdminApiConfiguration": {
   "IdentityServerBaseUrl": "https://localhost:44310",
-  "OidcSwaggerUIClientId": "skoruba_identity_admin_api_swaggerui",
-  "OidcApiName": "skoruba_identity_admin_api"
+  "OidcSwaggerUIClientId": "toralux_identity_admin_api_swaggerui",
+  "OidcApiName": "toralux_identity_admin_api"
 }
 ```
 
@@ -695,7 +695,7 @@ https://localhost:44302/swagger
 
 ## 🧭 Admin UI Configuration
 
-The Admin UI host (`Skoruba.Duende.IdentityServer.Admin`) reads its settings from the `AdminConfiguration` section of `appsettings.json`.
+The Admin UI host (`Toralux.Open.IdentityServer.Admin`) reads its settings from the `AdminConfiguration` section of `appsettings.json`.
 
 ### Identity Management
 
@@ -704,7 +704,7 @@ The Admin UI host (`Skoruba.Duende.IdentityServer.Admin`) reads its settings fro
 ```json
 "AdminConfiguration": {
   "BasicConfiguration": {
-    "Title": "Skoruba Duende IdentityServer Admin UI",
+    "Title": "Toralux Open IdentityServer Admin UI",
     "BasePath": "/",
     "IdentityManagementEnabled": false
   }
@@ -798,7 +798,7 @@ After the next start of the Admin API the rule is in the **Configuration Rules**
 
 ## 🧩 Identity Mapping Customization
 
-Identity DTO/entity mapping in `Skoruba.Duende.IdentityServer.Admin.BusinessLogic.Identity` is handled by `IdentityDataMapper`.
+Identity DTO/entity mapping in `Toralux.Open.IdentityServer.Admin.BusinessLogic.Identity` is handled by `IdentityDataMapper`.
 
 By default:
 
@@ -848,54 +848,54 @@ The solution contains **unit and integration tests** for all major components.
 
 ### STS
 
-`Skoruba.Duende.IdentityServer.STS.Identity` – IdentityServer with ASP.NET Core Identity
+`Toralux.Open.IdentityServer.STS.Identity` – IdentityServer with ASP.NET Core Identity
 
 ### Admin API
 
-`Skoruba.Duende.IdentityServer.Admin.Api` – REST API with Swagger
+`Toralux.Open.IdentityServer.Admin.Api` – REST API with Swagger
 
 ### Admin UI
 
-- `Skoruba.Duende.IdentityServer.Admin` – .NET host
-- `Skoruba.Duende.IdentityServer.Admin.UI` – UI services
-- `Skoruba.Duende.IdentityServer.Admin.UI.Spa` – Precompiled React assets
-- `Skoruba.Duende.IdentityServer.Admin.UI.Client` – React source code
+- `Toralux.Open.IdentityServer.Admin` – .NET host
+- `Toralux.Open.IdentityServer.Admin.UI` – UI services
+- `Toralux.Open.IdentityServer.Admin.UI.Spa` – Precompiled React assets
+- `Toralux.Open.IdentityServer.Admin.UI.Client` – React source code
 
 ### Business Logic
 
-- `Skoruba.Duende.IdentityServer.Admin.BusinessLogic` – IdentityServer DTOs, services, repositories
-- `Skoruba.Duende.IdentityServer.Admin.BusinessLogic.Identity` – Identity DTOs, services, repositories
-- `Skoruba.Duende.IdentityServer.Admin.BusinessLogic.Shared` – Shared logic
+- `Toralux.Open.IdentityServer.Admin.BusinessLogic` – IdentityServer DTOs, services, repositories
+- `Toralux.Open.IdentityServer.Admin.BusinessLogic.Identity` – Identity DTOs, services, repositories
+- `Toralux.Open.IdentityServer.Admin.BusinessLogic.Shared` – Shared logic
 
 ### Entity Framework
 
-- `Skoruba.Duende.IdentityServer.Admin.EntityFramework` – Core EF entities
-- `Skoruba.Duende.IdentityServer.Admin.EntityFramework.Configuration` – Entity configurations
-- `Skoruba.Duende.IdentityServer.Admin.EntityFramework.Extensions` – EF extensions
-- `Skoruba.Duende.IdentityServer.Admin.EntityFramework.Identity` – Identity repositories
-- `Skoruba.Duende.IdentityServer.Admin.EntityFramework.Shared` – DbContexts
-- `Skoruba.Duende.IdentityServer.Admin.EntityFramework.SqlServer` – SQL Server migrations
-- `Skoruba.Duende.IdentityServer.Admin.EntityFramework.PostgreSQL` – PostgreSQL migrations
+- `Toralux.Open.IdentityServer.Admin.EntityFramework` – Core EF entities
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.Configuration` – Entity configurations
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.Extensions` – EF extensions
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.Identity` – Identity repositories
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.Shared` – DbContexts
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.SqlServer` – SQL Server migrations
+- `Toralux.Open.IdentityServer.Admin.EntityFramework.PostgreSQL` – PostgreSQL migrations
 
 ### Shared
 
-- `Skoruba.Duende.IdentityServer.Shared` – Shared DTOs
-- `Skoruba.Duende.IdentityServer.Shared.Configuration` – Shared configuration
+- `Toralux.Open.IdentityServer.Shared` – Shared DTOs
+- `Toralux.Open.IdentityServer.Shared.Configuration` – Shared configuration
 
 ### Tests
 
-- `Skoruba.Duende.IdentityServer.Admin.UnitTests` – Unit tests
-- `Skoruba.Duende.IdentityServer.Admin.Api.IntegrationTests` – API integration tests
-- `Skoruba.Duende.IdentityServer.STS.IntegrationTests` – STS integration tests
-- `Skoruba.Duende.IdentityServer.Admin.UI.Client.IntegrationTests` – Playwright UI integration tests (OIDC login flow + Admin UI assertions)
-- `Skoruba.Duende.IdentityServer.Admin.UI.Client` – Vitest unit tests for the Admin UI's pure logic (client capabilities, snippet generation, syntax highlighting)
+- `Toralux.Open.IdentityServer.Admin.UnitTests` – Unit tests
+- `Toralux.Open.IdentityServer.Admin.Api.IntegrationTests` – API integration tests
+- `Toralux.Open.IdentityServer.STS.IntegrationTests` – STS integration tests
+- `Toralux.Open.IdentityServer.Admin.UI.Client.IntegrationTests` – Playwright UI integration tests (OIDC login flow + Admin UI assertions)
+- `Toralux.Open.IdentityServer.Admin.UI.Client` – Vitest unit tests for the Admin UI's pure logic (client capabilities, snippet generation, syntax highlighting)
 
 ### UI Unit Tests (Vitest)
 
 These need no running services:
 
 ```sh
-cd src/Skoruba.Duende.IdentityServer.Admin.UI.Client
+cd src/Toralux.Open.IdentityServer.Admin.UI.Client
 npm install
 npm test
 ```
@@ -904,12 +904,12 @@ npm test
 
 The UI E2E test project is located in:
 
-- `tests/Skoruba.Duende.IdentityServer.Admin.UI.Client.IntegrationTests`
+- `tests/Toralux.Open.IdentityServer.Admin.UI.Client.IntegrationTests`
 
 To run it:
 
 ```sh
-cd tests/Skoruba.Duende.IdentityServer.Admin.UI.Client.IntegrationTests
+cd tests/Toralux.Open.IdentityServer.Admin.UI.Client.IntegrationTests
 npm install
 npx playwright install chromium
 npm test
@@ -924,7 +924,7 @@ Default expected runtime services:
   - Vite dev server / default `E2E_ADMIN_URL` for Playwright: `https://localhost:50445`
 
 > **Important:** The seeded OIDC client redirect URIs and CORS origins in
-> `src/Skoruba.Duende.IdentityServer.Admin.Api/identityserverdata.json` use
+> `src/Toralux.Open.IdentityServer.Admin.Api/identityserverdata.json` use
 > `https://localhost:50445` by default. If you run the Admin UI on
 > `https://localhost:7127` instead, update the client configuration (or the
 > Playwright `E2E_ADMIN_URL`) so redirects and CORS validation continue to
@@ -932,8 +932,8 @@ Default expected runtime services:
 
 The tests load credentials and expected client data from seed files:
 
-- `src/Skoruba.Duende.IdentityServer.Admin.Api/identitydata.json`
-- `src/Skoruba.Duende.IdentityServer.Admin.Api/identityserverdata.json`
+- `src/Toralux.Open.IdentityServer.Admin.Api/identitydata.json`
+- `src/Toralux.Open.IdentityServer.Admin.Api/identityserverdata.json`
 
 ---
 
@@ -970,9 +970,9 @@ For detailed release history and upcoming features, see [CHANGELOG.md](CHANGELOG
 
 This repository is licensed under [Apache License 2.0](LICENSE).
 
-### Duende IdentityServer License
+### Open IdentityServer License
 
-**Duende IdentityServer** is available under both a FOSS (RPL) and commercial license.
+**Open IdentityServer** is available under both a FOSS (RPL) and commercial license.
 
 For production environments, you need a specific license. More info:  
 https://duendesoftware.com/products/identityserver#pricing
@@ -988,7 +988,7 @@ Licensed under: https://github.com/DuendeSoftware/IdentityServer.Quickstart.UI/b
 Thanks to:
 
 - [Tomáš Hübelbauer](https://github.com/TomasHubelbauer) for initial code review
-- [Dominick Baier](https://github.com/leastprivilege) and [Brock Allen](https://github.com/brockallen) – creators of Duende IdentityServer
+- [Dominick Baier](https://github.com/leastprivilege) and [Brock Allen](https://github.com/brockallen) – creators of Open IdentityServer
 - All [contributors](https://github.com/skoruba/Duende.IdentityServer.Admin/graphs/contributors) 👍
 
 ---
